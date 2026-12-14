@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>СПб Время · Новый год</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0a1a;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sky {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 50% 0%, #1a1a4e 0%, #0d0d2b 45%, #05050f 100%);
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ===== Гирлянда сверху ===== */
+  .garland {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 40px;
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 10px;
+  }
+  .bulb {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 8px;
+    animation: glow 1.5s ease-in-out infinite;
+  }
+  .bulb:nth-child(1) { background: #ff3b3b; animation-delay: 0s; }
+  .bulb:nth-child(2) { background: #ffd93b; animation-delay: 0.2s; }
+  .bulb:nth-child(3) { background: #3bff7a; animation-delay: 0.4s; }
+  .bulb:nth-child(4) { background: #3bb8ff; animation-delay: 0.6s; }
+  .bulb:nth-child(5) { background: #ff3bd4; animation-delay: 0.8s; }
+  .bulb:nth-child(6) { background: #ff3b3b; animation-delay: 1.0s; }
+  .bulb:nth-child(7) { background: #ffd93b; animation-delay: 1.2s; }
+  .bulb:nth-child(8) { background: #3bff7a; animation-delay: 0.1s; }
+  .bulb:nth-child(9) { background: #3bb8ff; animation-delay: 0.3s; }
+  .bulb:nth-child(10) { background: #ff3bd4; animation-delay: 0.5s; }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 5px currentColor, 0 0 10px currentColor; opacity: 0.6; }
+    50% { box-shadow: 0 0 15px currentColor, 0 0 25px currentColor; opacity: 1; }
+  }
+
+  /* ===== Часы ===== */
+  .container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 10px 20px 0;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 10px;
+  }
+
+  .clock {
+    font-size: 58px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #fff;
+    text-shadow:
+      0 0 10px #ffd93b,
+      0 0 20px #ff3b3b,
+      0 0 40px #ff3bd4;
+    margin-bottom: 4px;
+    font-family: 'Courier New', monospace;
+    animation: clockPulse 3s ease-in-out infinite;
+  }
+  @keyframes clockPulse {
+    0%, 100% { text-shadow: 0 0 10px #ffd93b, 0 0 20px #ff3b3b, 0 0 40px #ff3bd4; }
+    50% { text-shadow: 0 0 15px #fff, 0 0 30px #ffd93b, 0 0 60px #ff3b3b; }
+  }
+
+  .date {
+    font-size: 13px;
+    color: #a0a0d0;
+    letter-spacing: 2px;
+  }
+
+  /* ===== СУГРОБЫ ===== */
+  .drifts {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 200px;
+    z-index: 8;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Каждый сугроб — большой эллипс, уходящий за нижний край */
+  .drift {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 20%, #ffffff 0%, #e8f0ff 35%, #c5d4ee 70%, #9fb3d9 100%);
+    box-shadow:
+      inset 0 8px 20px rgba(255,255,255,0.9),
+      inset 0 -10px 25px rgba(120,150,200,0.5),
+      0 -5px 25px rgba(180,210,255,0.35);
+    animation: driftBob 6s ease-in-out infinite;
+  }
+
+  .drift::after {
+    content: '';
+    position: absolute;
+    top: 12%; left: 20%;
+    width: 30%; height: 25%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    filter: blur(4px);
+  }
+
+  @keyframes driftBob {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(-3px) scaleX(1.02); }
+  }
+
+  /* Задний ряд — дальние сугробы */
+  .drift.back {
+    filter: brightness(0.82) blur(1px);
+    animation-duration: 8s;
+  }
+
+  /* Позиции сугробов */
+  .d1 { bottom: -40px; left: -80px; width: 280px; height: 180px; animation-delay: 0s; }
+  .d2 { bottom: -30px; left: 15%; width: 240px; height: 150px; animation-delay: 1s; }
+  .d3 { bottom: -45px; left: 40%; width: 300px; height: 190px; animation-delay: 2s; }
+  .d4 { bottom: -35px; left: 68%; width: 260px; height: 160px; animation-delay: 0.5s; }
+  .d5 { bottom: -50px; left: 85%; width: 280px; height: 170px; animation-delay: 1.5s; }
+
+  /* Задние сугробы */
+  .d6 { bottom: -20px; left: 5%; width: 220px; height: 130px; animation-delay: 3s; }
+  .d7 { bottom: -25px; left: 30%; width: 240px; height: 140px; animation-delay: 2.5s; }
+  .d8 { bottom: -15px; left: 55%; width: 210px; height: 120px; animation-delay: 3.5s; }
+  .d9 { bottom: -20px; left: 78%; width: 230px; height: 135px; animation-delay: 4s; }
+
+  /* ===== Снег ===== */
+  .snow {
+    position: fixed;
+    color: #fff;
+    top: -30px;
+    z-index: 5;
+    pointer-events: none;
+    text-shadow: 0 0 5px rgba(255,255,255,0.8);
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) translateX(30px) rotate(360deg); opacity: 0.4; }
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 8px; left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #505080;
+    z-index: 10;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 360px) {
+    .clock { font-size: 44px; }
+    .drifts { height: 160px; }
+    .d1 { width: 220px; height: 140px; }
+    .d2 { width: 190px; height: 120px; }
+    .d3 { width: 240px; height: 150px; }
+    .d4 { width: 200px; height: 125px; }
+    .d5 { width: 220px; height: 135px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star, .bulb, .clock, .snow, .drift { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="stars" id="stars"></div>
+
+<div class="garland">
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div>
+</div>
+
+<div class="container">
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date">--</div>
+</div>
+
+<!-- Сугробы -->
+<div class="drifts">
+  <!-- Задний ряд -->
+  <div class="drift back d6"></div>
+  <div class="drift back d7"></div>
+  <div class="drift back d8"></div>
+  <div class="drift back d9"></div>
+  <!-- Передний ряд -->
+  <div class="drift d1"></div>
+  <div class="drift d2"></div>
+  <div class="drift d3"></div>
+  <div class="drift d4"></div>
+  <div class="drift d5"></div>
+</div>
+
+<div class="footer">Санкт-Петербург · МСК (UTC+3) · С Новым годом!</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* Часы */
+  var MSK_OFFSET = 3 * 60;
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function updateClock() {
+    var now = new Date();
+    var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+    var mskDate = new Date(utcMs + (MSK_OFFSET * 60000));
+
+    var h = pad2(mskDate.getHours());
+    var m = pad2(mskDate.getMinutes());
+    var s = pad2(mskDate.getSeconds());
+    document.getElementById('clock').textContent = h + ':' + m + ':' + s;
+
+    var days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    var months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    document.getElementById('date').textContent =
+      days[mskDate.getDay()] + ', ' + mskDate.getDate() + ' ' + months[mskDate.getMonth()];
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* Звёзды */
+  var starsLayer = document.getElementById('stars');
+  for (var i = 0; i < 40; i++) {
+    var star = document.createElement('div');
+    star.className = 'star';
+    var size = 1 + Math.random() * 2.5;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 70 + '%';
+    star.style.animationDelay = Math.random() * 2 + 's';
+    star.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    starsLayer.appendChild(star);
+  }
+
+  /* Снег с переменной скоростью */
+  var SNOW_CHARS = ['❄', '❅', '❆', '✻', '✽'];
+  var snowCount = 0;
+  var MAX_SNOW = 45;
+
+  function createSnowflake(speedMultiplier) {
+    if (snowCount >= MAX_SNOW) return;
+    var snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.textContent = SNOW_CHARS[Math.floor(Math.random() * SNOW_CHARS.length)];
+
+    var size = 8 + Math.random() * 14;
+    var duration = (6 + Math.random() * 8) / speedMultiplier;
+
+    snow.style.left = Math.random() * 100 + '%';
+    snow.style.fontSize = size + 'px';
+    snow.style.animationDuration = duration.toFixed(2) + 's';
+    snow.style.animationDelay = Math.random() * 2 + 's';
+    snow.style.opacity = 0.5 + Math.random() * 0.5;
+
+    document.body.appendChild(snow);
+    snowCount++;
+
+    var life = (duration + 3) * 1000;
+    setTimeout(function() {
+      if (snow.parentNode) {
+        snow.parentNode.removeChild(snow);
+        snowCount--;
+      }
+    }, life);
+  }
+
+  var speedPhase = 0;
+  var phaseDirection = 1;
+
+  function updateSpeedPhase() {
+    speedPhase += phaseDirection * 0.04;
+    if (speedPhase >= 1) { speedPhase = 1; phaseDirection = -1; }
+    if (speedPhase <= 0) { speedPhase = 0; phaseDirection = 1; }
+  }
+
+  function getSpeedMultiplier() {
+    return 0.6 + speedPhase * 1.6;
+  }
+
+  setInterval(function() {
+    updateSpeedPhase();
+    var mult = getSpeedMultiplier();
+    if (Math.random() < mult * 0.5) {
+      createSnowflake(mult);
+    }
+  }, 200);
+
+  for (var k = 0; k < 15; k++) {
+    createSnowflake(getSpeedMultiplier());
+  }
+
+})();
+</script>
+
+</body>
+</html>
